@@ -14,7 +14,7 @@ using Parameters
 
 # TODO
 """
-@with_kw mutable struct SetPlotConfig
+@with_kw mutable struct SetStyle
     set::Matrix{<:Real}
     name::String
     width::Int = 1
@@ -26,9 +26,9 @@ end
 
 # TODO
 """
-@with_kw struct PointsPlotConfig
-    point::Vector{Vector{<:Real}}
-    name::String
+@with_kw struct PointsStyle
+    points::Vector{Vector{<:Real}}
+    names::Vector{String}
     size::Int = 1
     color::String = "blue"
 end
@@ -38,7 +38,7 @@ end
 
 # TODO
 """
-function plot_set_and_points(set_cfg::SetPlotConfig, points_cfg::PointsPlotConfig)::Nothing
+function plot_set_and_points(set_cfg::SetStyle, points_cfg::PointsStyle)
     plot(set_cfg.set[1, :], set_cfg.set[2, :], label=latexstring(set_cfg.name), linewidth=1, color=set_cfg.color)
 end
 

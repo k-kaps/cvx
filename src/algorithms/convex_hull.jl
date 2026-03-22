@@ -10,14 +10,14 @@
 
 Returns the 2D cross product of two vectors `vec_A` and `vec_B`
 """
-cross_product_2d(vec_A::Vector, vec_B::Vector)::Real = (vec_A[1] * vec_B[2]) - (vec_A[2] * vec_B[1])
+cross_product_2d(vec_A::AbstractVector, vec_B::AbstractVector)::Real = (vec_A[1] * vec_B[2]) - (vec_A[2] * vec_B[1])
 
 """
     point_in_triangle(triangle_pts::Vector{<:Vector{<:Real}}, pt_P::Vector{<:Real}) -> Bool
 
 Return `true` if point `pt_P` lies inside the triangle defined by `triangle_pts`.
 """
-function point_in_triangle(triangle_pts::Vector{<:Vector{<:Real}}, pt_P::Vector{<:Real})::Bool
+function point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}}, pt_P::AbstractVector{<:Real})::Bool
     pt_A, pt_B, pt_C = triangle_pts
 
     vec_0 = [pt_P[1] - pt_A[1], pt_P[2] - pt_A[2]]
@@ -40,9 +40,9 @@ end
 """
     convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}}) -> Vector{<:Vector{<:Real}}
 
-A naive implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array 
+A naive implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array
 """
-function convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}})::Vector{<:Vector{<:Real}}
+function convex_hull_ipm_naive(pts::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
     exterior_pts = copy(pts)
 
     # The first vertex of the triangle, p_i
@@ -64,7 +64,7 @@ function convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}})::Vector{<:Vector{<
 
                     if p_l != p_i && p_l != p_j && p_l != p_k
                         if point_in_triangle(triangle_pts, p_l)
-                            deleteat!(exterior_pts, l)
+                            filter!(p -> p != p_l, exterior_pts)
                         end
                     end 
                 end
