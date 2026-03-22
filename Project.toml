@@ -1,14 +1,16 @@
-name = "CVX"
-uuid = "6faa5855-8ae3-48bd-a266-cdd7f8e2fb89"
-authors = ["Karan Kapoor <karan@example.com>"]
+name = "ConvexNotes"
+uuid = "17f2daa3-d25b-432c-a27c-a2973a223c44"
+authors = ["Karan Kapoor <karan.kapoor@uwaterloo.ca>"]
 version = "0.1.0"
 
 [deps]
 LaTeXStrings = "b964fa9f-0449-5b57-a5c2-d3ea65f4040f"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 
 [compat]
 LaTeXStrings = "1.4.0"
 LinearAlgebra = "1.11.0"
+Parameters = "0.12.3"
 Plots = "1.41.6"

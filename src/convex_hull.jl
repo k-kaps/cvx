@@ -2,25 +2,22 @@
     File:
         convex_hull.jl
     Description:
-        TODO
+        Algorithms for computing the vertices of a convex hull for a set of 2D points
 =#
-
 
 """
     cross_product_2d(vec_A::AbstractVector, vec_B::AbstractVector) -> Real
 
 Returns the 2D cross product of two vectors `vec_A` and `vec_B`
 """
-function cross_product_2d(vec_A::AbstractVector, vec_B::AbstractVector)::Real
-    return (vec_A[1] * vec_B[2]) - (vec_A[2] * vec_B[1])
-end
+cross_product_2d(vec_A::Vector, vec_B::Vector)::Real = (vec_A[1] * vec_B[2]) - (vec_A[2] * vec_B[1])
 
 """
-    point_in_triangle(triangle_pts, pt) -> Bool
+    point_in_triangle(triangle_pts::Vector{<:Vector{<:Real}}, pt_P::Vector{<:Real}) -> Bool
 
 Return `true` if point `pt_P` lies inside the triangle defined by `triangle_pts`.
 """
-function point_in_triangle(triangle_pts::Vector{<:AbstractVector{<:Real}}, pt_P::AbstractVector{<:Real})::Bool
+function point_in_triangle(triangle_pts::Vector{<:Vector{<:Real}}, pt_P::Vector{<:Real})::Bool
     pt_A, pt_B, pt_C = triangle_pts
 
     vec_0 = [pt_P[1] - pt_A[1], pt_P[2] - pt_A[2]]
@@ -41,11 +38,11 @@ function point_in_triangle(triangle_pts::Vector{<:AbstractVector{<:Real}}, pt_P:
 end
 
 """
-    convex_hull_ipm(pts) -> Vector{Vector{Float64}}
+    convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}}) -> Vector{<:Vector{<:Real}}
 
 A naive implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array 
 """
-function convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}})::Vector{<:AbstractVector{<:Real}}
+function convex_hull_ipm_naive(pts::Vector{<:Vector{<:Real}})::Vector{<:Vector{<:Real}}
     exterior_pts = copy(pts)
 
     # The first vertex of the triangle, p_i
@@ -79,8 +76,17 @@ end
 
 
 """
-    convex_hull_graham_scan(pts)
+    convex_hull_ipm_improved(pts::Vector{<:Vector{<:Real}}) -> Vector{<:Vector{<:Real}}
+
+An improved implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array 
 """
-function convex_hull_graham_scan()
+function convex_hull_ipm_improved(pts::Vector{<:Vector{<:Real}})
+    # TODO
+end
+
+"""
+    convex_hull_graham_scan(pts::Vector{<:Vector{<:Real}}) -> Vector{<:Vector{<:Real}}
+"""
+function convex_hull_graham_scan(pts::Vector{<:Vector{<:Real}})
     # TODO
 end
