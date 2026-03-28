@@ -10,7 +10,8 @@ Algorithms
         `convex_hull.jl` :  For computing the vertices of a convex hull for a set of points in 2D    
 =#
 include("algorithms/convex_hull.jl")
-export  convex_hull_ipm_naive, 
+export  convex_hull_ipm, 
+        convex_hull_gift_wrap,
         convex_hull_graham_scan
 
 #=
