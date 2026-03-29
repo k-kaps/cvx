@@ -5,6 +5,7 @@
         Algorithms for computing the vertices of a convex hull for a set of 2D points
 =#
 using LinearAlgebra
+using Statistics
 
 """
     cross_product_2d(vec_A::AbstractVector, vec_B::AbstractVector) -> Real
@@ -16,14 +17,14 @@ cross_product_2d(vec_A::AbstractVector, vec_B::AbstractVector)::Real = (vec_A[1]
 """
     point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}}, pt_P::AbstractVector{<:Real}) -> Bool
 
-Return `true` if point `pt_P` lies inside the triangle defined by `triangle_pts`.
+Return `true` if point `pt_x` lies inside the triangle defined by `triangle_pts`.
 """
-function point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}}, pt_P::AbstractVector{<:Real})::Bool
-    pt_A, pt_B, pt_C = triangle_pts
+function point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}}, pt_x::AbstractVector{<:Real})::Bool
+    pt_a, pt_b, pt_c = triangle_pts
 
-    vec_0 = [pt_P[1] - pt_A[1], pt_P[2] - pt_A[2]]
-    vec_1 = [pt_B[1] - pt_A[1], pt_B[2] - pt_A[2]]
-    vec_2 = [pt_C[1] - pt_A[1], pt_C[2] - pt_A[2]]
+    vec_0 = [pt_x[1] - pt_a[1], pt_x[2] - pt_a[2]]
+    vec_1 = [pt_b[1] - pt_a[1], pt_b[2] - pt_a[2]]
+    vec_2 = [pt_c[1] - pt_a[1], pt_c[2] - pt_a[2]]
 
     denom = cross_product_2d(vec_2, vec_1)
     # Handle the case of colinear points
@@ -39,9 +40,22 @@ function point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}
 end
 
 """
+    ssort_vertices(vertices::AbstractVector{<:AbstractVector{<:Real}}) -> AbstractVector{<:AbstractVector{<:Real}}
+"""
+function sort_vertices(vertices::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
+    # Get the midpoint of the convex hull
+    mean_x = mean(first.(vertices))
+    mean_y = mean(last.(vertices))
+
+    # Return the vertices sorted by angle from the midpoint
+    return sort(vertices, by = v -> atan(v[2] - mean_y, v[1] - mean_x))
+end
+
+"""
     convex_hull_ipm_naive(pts::AbstractVector{<:AbstractVector{<:Real}}) -> AbstractVector{<:AbstractVector{<:Real}}
 
-A naive implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array
+A naive implementation of the interior point method for finding the vertices of a convex hull for a set of 2D `pts` array. 
+Returns the sorted vertices of the convex hull. 
 """
 function convex_hull_ipm(pts::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
     exterior_pts = copy(pts)
@@ -72,7 +86,7 @@ function convex_hull_ipm(pts::AbstractVector{<:AbstractVector{<:Real}})::Abstrac
             end
         end
     end
-    return exterior_pts
+    return sort_vertices(exterior_pts)
 end
 
 """
@@ -87,42 +101,42 @@ angle_ij(vec_i::AbstractVector, vec_j::AbstractVector)::Real = atand(norm(cross_
 
 An implementation of the gift wrapping method for finding the vertices of a convex hull for a set of 2D `pts` array
 """
-function convex_hull_gift_wrap(pts::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
+function convex_hull_gwm(pts::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
     exterior_pts::Vector{Vector{Real}} = []
 
     # choose the leftmost point
-    init_pt = minimum(pts, dims = 1)[1]
-    push!(exterior_pts, init_pt)
+    p_init = minimum(pts, dims = 1)[1]
+    push!(exterior_pts, p_init)
 
     # start with the j unit vector
-    vec_i = [0, 1]
-    pt_i = init_pt
+    v_i = [0, 1]
+    p_i = p_init
 
     while true
         min_theta = 180
-        pt_k = [0, 0]
+        p_k = [0, 0]
 
-        for pt_j in pts
-            vec_j = pt_j - pt_i
-            theta_ij = angle_ij(vec_i, vec_j)
+        for p_j in pts
+            v_j = p_j - p_i
+            theta_ij = angle_ij(v_i, v_j)
             
             if theta_ij < min_theta && !(theta_ij ≈ 0)
                 min_theta = theta_ij
-                pt_k = pt_j 
+                p_k = p_j 
             end
         end
         
         # when the starting point is reached, terminate
-        if pt_k == init_pt
+        if p_k == p_init
             break
         end
 
-        # add the new point (pt_k) to the exterior_pts array
-        push!(exterior_pts, pt_k)
+        # add the new point (p_k) to the exterior_pts array
+        push!(exterior_pts, p_k)
 
-        # update vec_i and pt_i
-        vec_i = pt_k - pt_i
-        pt_i = pt_k
+        # update v_i and p_i
+        v_i = p_k - p_i
+        p_i = p_k
     end
 
     return exterior_pts

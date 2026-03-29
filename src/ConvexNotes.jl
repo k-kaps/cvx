@@ -11,22 +11,25 @@ Algorithms
 =#
 include("algorithms/convex_hull.jl")
 export  convex_hull_ipm, 
-        convex_hull_gift_wrap,
+        convex_hull_gwm,
         convex_hull_graham_scan
 
 #=
-Visualization
+Utilities
 
     Description:
-        Functions and other utilites helful for plotting in 2D and 3D
+        Utilities for plotting and benchmarking
 
     Files:
-        `plot_utils_2d.jl` : For 2D plotting
-        `plot_utils_3d.jl` : For 3D plotting (TODO)         
+        `plot_utils.jl` : For plotting
+        `benchmark_utils.jl` : For benchmarking algorithms 
 =#
-include("visualization/plot_utils_2d.jl")
-export  plot_set_and_points,
-        SetStyle,
-        PointsStyle
-        
+include("utils/benchmark_utils.jl")
+export  Alg,
+        benchmark_algorithms!
+
+include("utils/plot_utils.jl")
+export  plot_convex_hull, 
+        plot_benchmark_mean
+
 end
