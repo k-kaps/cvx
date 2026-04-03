@@ -7,12 +7,28 @@ Algorithms
         My implementations of some important algorithms
 
     Files:
-        `convex_hull.jl` :  For computing the vertices of a convex hull for a set of points in 2D    
+        `least_squares.jl` (TODO)
+        `convex_hull.jl`
 =#
 include("algorithms/convex_hull.jl")
 export  convex_hull_ipm, 
         convex_hull_gwm,
         convex_hull_graham_scan
+
+#=
+Concepts
+
+    Description:
+        Implementations of some of the concepts that are covered in the CVX book
+
+    Files:
+        `sets.jl`
+        `cones.jl` (TODO)
+        `functions.jl` (TODO)
+=#
+include("concepts/sets.jl")
+export  n_affine_combinations, 
+        n_convex_combinations
 
 #=
 Utilities

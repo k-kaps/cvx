@@ -40,7 +40,7 @@ function point_in_triangle(triangle_pts::AbstractVector{<:AbstractVector{<:Real}
 end
 
 """
-    ssort_vertices(vertices::AbstractVector{<:AbstractVector{<:Real}}) -> AbstractVector{<:AbstractVector{<:Real}}
+    sort_vertices(vertices::AbstractVector{<:AbstractVector{<:Real}}) -> AbstractVector{<:AbstractVector{<:Real}}
 """
 function sort_vertices(vertices::AbstractVector{<:AbstractVector{<:Real}})::AbstractVector{<:AbstractVector{<:Real}}
     # Get the midpoint of the convex hull
