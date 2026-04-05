@@ -46,6 +46,7 @@ export  Alg,
 
 include("utils/plot_utils.jl")
 export  plot_convex_hull, 
-        plot_benchmark_mean
+        plot_benchmark_mean,
+        plot_affine_and_convex_sample
 
 end

@@ -10,7 +10,7 @@ using Revise
 using LaTeXStrings
 
 # Use the Latin Modern Sans Font
-to_font("/usr/share/texmf/fonts/opentype/public/lm/lmsans12-regular.otf")
+latin_modern_sans = to_font("/usr/share/texmf/fonts/opentype/public/lm/lmsans12-regular.otf")
 
 """
     plot_convex_hull(points, vertices, fig_title) -> figure
@@ -18,7 +18,7 @@ to_font("/usr/share/texmf/fonts/opentype/public/lm/lmsans12-regular.otf")
 Plot the `points` and the convex hull for a set of `vertices` in 2D
 """
 function plot_convex_hull(points, vertices, fig_title, save_path = Nothing)
-    fig = Figure(fonts = (; regular = to_font("/usr/share/texmf/fonts/opentype/public/lm/lmsans10-regular.otf")))
+    fig = Figure(fonts = (; regular = latin_modern_sans))
     ax = Axis(fig[1, 1], title = fig_title, titlefont=:regular, titlesize = 20)
 
     # Plot the interior points
@@ -38,7 +38,7 @@ end
 """
     plot_benchmark_results(benchmark_dict) -> figure
 """
-function plot_benchmark_mean(algorithms::Vector{Alg}, fig_title, save_path)
+function plot_benchmark_mean(algorithms::Vector{Alg}, fig_title, save_path = Nothing)
     # Extract the names and the respective mean times
     alg_names = []
     bench_means = []
@@ -47,8 +47,8 @@ function plot_benchmark_mean(algorithms::Vector{Alg}, fig_title, save_path)
         push!(bench_means, algorithm.bench.mean)
     end
 
-    fig = Figure(fonts = (; regular = to_font("/usr/share/texmf/fonts/opentype/public/lm/lmsans10-regular.otf")))
-    ax = Axis(fig[1, 1], title = title = fig_title, titlefont=:regular, titlesize = 20, xticks = (1:length(alg_names), alg_names))
+    fig = Figure(fonts = (; regular = latin_modern_sans))
+    ax = Axis(fig[1, 1], title = fig_title, titlefont=:regular, titlesize = 20, xticks = (1:length(alg_names), alg_names))
     
     ylims!(ax, [0, maximum(bench_means) + 10])
     barplot!(ax, 1:length(alg_names), bench_means, strokecolor = :black, strokewidth = 1, bar_labels = :y)
@@ -57,5 +57,21 @@ function plot_benchmark_mean(algorithms::Vector{Alg}, fig_title, save_path)
         save(save_path, fig)
     end
     
+    return fig
+end
+
+"""
+    plot_affine_and_convex_sample(points, sample) -> figure
+
+Plot the `sample` of affine or convex sets for two `points` in 2D
+"""
+function plot_affine_and_convex_sample(points, sample, fig_title, save_path = Nothing)
+    fig = Figure(fonts = (; regular = latin_modern_sans))
+    ax = Axis(fig[1, 1], title = fig_title, titlefont=:regular, titlesize = 20)
+    scatter!(ax, first.(points), last.(points), color = :red)
+    scatter!(ax, first.(sample), last.(sample), color = :blue)
+    if save_path != Nothing
+        save(save_path, fig)
+    end
     return fig
 end
