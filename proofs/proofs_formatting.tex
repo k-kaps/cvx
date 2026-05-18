@@ -15,7 +15,37 @@
 \theoremstyle{plain}
 
 \newtheorem*{theorem*}{Theorem}
-\newtheorem{definition}{Definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{example}{Example}
+\newcounter{step}
+
+\newenvironment{step}
+{
+  \refstepcounter{step}
+  \par\noindent\textit{Step \thestep:}\par
+  \begin{quote}
+}
+{
+  \end{quote}
+}
+
+\newenvironment{claim}
+{
+    \par
+    \noindent\textit{Claim:}
+    \begin{quote}
+}
+{
+    \end{quote}
+}
+
+\newenvironment{definition}
+{
+    \par
+    \noindent\textit{Definition:}
+    \begin{quote}
+}
+{
+    \end{quote}
+}

@@ -1,16 +1,56 @@
 % ***
 % FILE:
 %   p1_intersection.tex
-% PROOF:
-%   to prove that the interesection of two convex sets is also convex
+% CLAIM:
+%   the interesection of two convex sets is also convex
 % ***
-\include{../proofs_formatting.tex}
+\input{../proofs_formatting.tex}
 \title{Chapter 2: Affine and Convex Sets}
+\author{Proof 1}
 
 \begin{document}
 \maketitle
-\begin{abstract}
-    % TODO
-\end{abstract}
+\begin{claim}
+    For any two convex sets, $C_1$ and $C_2$, the intersection, $C = C_1 \cap C_2$ is also a convex set.
+\end{claim}
+
+% Define what a convex set is
+\begin{definition}
+    A set $C$ is said to be convex if for all $x_1, x_2 \in C$, the convex combination:
+    \[
+    \theta x_1 + (1-\theta)x_2
+    \]
+    also belongs to $C$, where $\theta \in \mathbb{R}$ and $0 \le \theta \le 1$.
+\end{definition}
+
+
+\begin{step}
+    Let there be two points, $x$, $y \in C$. Since $C = C_1 \cap C_2$, it implies that:
+    \begin{align*}
+    x, y & \in C_1 \\
+    \textnormal{and} \ x, y & \in C_2
+    \end{align*}
+\end{step}
+
+\begin{step}
+    Given that $C_1$ and $C_2$ are convex sets,
+    \begin{align*}
+        \theta x + (1 - \theta) y & \in C_1 \\
+        \theta x + (1 - \theta) y & \in C_2
+    \end{align*}
+    for $\theta \in \mathbb{R}$ and $0 \le \theta \le 1$. 
+\end{step}
+
+\begin{step}
+    Since the points, $x$ and $y$, belong to both sets, $C_1$ and $C_2$ simultaneously, the following condition must hold:
+    \begin{align}
+        \theta x + (1 - \theta) y \in C_1 \cap C_2 \Rightarrow \theta x + (1 - \theta) y \in C
+    \label{eqn:final}
+    \end{align}
+\end{step}
+
+\begin{step}
+    Satisfying the condition stated in Equation \ref{eqn:final} implies that the set $C$ satisfies the condition for being a convex set (refer to the \textit{Definition}).
+\end{step}
 
 \end{document}
