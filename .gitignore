@@ -1,0 +1,4 @@
+# All the TeX leftovers
+*.pdf
+*.log
+*.aux
