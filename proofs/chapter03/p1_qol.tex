@@ -1,0 +1,118 @@
+% ***
+% FILE:
+%   p1_qol.tex
+% CLAIM:
+%   To prove that a quadratic over linear function is convex
+% ***
+\input{../proofs_formatting.tex}
+\title{Chapter 3: Convex Functions}
+\author{Proof 1}
+
+\begin{document}
+\maketitle
+\begin{claim}
+    A \textbf{quadratic-over-linear} function, $f(x, y) = x^2/y$ in convex over the domain $\{(x, y) | y > 0\}$.
+\end{claim}
+
+% Second order condition for convexity
+\begin{definition}
+    A function, $f(x, y)$, is said to be a convex function if for all $x, y \in \mathbf{dom} \; f$, the Hessian, $\nabla^2 f(x, y) \succcurlyeq 0$ 
+\end{definition}
+
+\begin{step}
+    The Hessian for the function, $f(x, y)$ can be constructed as follows:
+    \begin{equation}
+        \nabla^2 f(x, y) = 
+        \begin{bmatrix}
+            f_{xx} & f_{xy} \label{eqn:hessian} \\
+            f_{yx} & f_{yy}
+        \end{bmatrix}
+    \end{equation}
+    where, $f_{xx}, f_{xy}, f_{yx}, \textnormal{and} f_{yy}$ are the partial derivative components. \\
+    The single derivatives, $f_x$, and $f_y$ can be found as:
+    \begin{align}
+        f_{x} & = \frac{\delta f(x, y)}{\delta x} = \frac{2x}{y} \label{eqn:fx} \\
+        f_{y} & = \frac{\delta f(x, y)}{\delta y} = - \frac{x^2}{y^2} \label{eqn:fy}
+    \end{align}
+    And the double derivatives can be then found using Equations \ref{eqn:fx} and \ref{eqn:fy} as follows:
+    \begin{align*}
+        f_{xx} & = \frac{\delta f_x}{\delta x} = \frac{2}{y} \\
+        f_{xy} & = \frac{\delta f_x}{\delta y} = - \frac{2x}{y^2} \\
+        f_{yx} & = \frac{\delta f_y}{\delta x} = - \frac{2x}{y^2} \\
+        f_{yy} & = \frac{\delta f_y}{\delta y} = \frac{2x^2}{y^3}
+    \end{align*}
+    Then constructing the Hessian matrix using Equation \ref{eqn:hessian}:
+    \begin{equation}
+        \nabla^2 f(x, y) & = 
+        \begin{bmatrix}
+            \frac{2}{y} & - \frac{2x}{y^2} \\
+            - \frac{2x}{y^2} & \frac{2x^2}{y^3}
+        \end{bmatrix} \\
+        \Rightarrow \nabla^2 f(x, y) & = \frac{2}{y^3} 
+        \begin{bmatrix}
+            y^2 & -xy \\
+            -xy & x^2
+        \end{bmatrix} \label{eqn:revised-hessian}
+    \end{equation}
+\end{step}
+
+\begin{step}
+    Let the hessian matrix in Equation \ref{eqn:revised-hessian} be denoted by $H$:
+    \begin{equation*}
+        H = \begin{bmatrix}
+            y^2 & -xy \\
+            -xy & x^2
+        \end{bmatrix}
+    \end{equation*} 
+    $H$ can be simplified to the form of $a a^T$:
+    \begin{equation}
+        H = \begin{bmatrix}
+            y^2 & -xy \\
+            -xy & x^2
+        \end{bmatrix} = 
+        \begin{bmatrix}
+            y \\
+            -x
+        \end{bmatrix}
+        \begin{bmatrix}
+            y \\
+            -x
+        \end{bmatrix}^T
+    \end{equation}
+    where, $a = \begin{bmatrix} y \\ -x \end{bmatrix}$ \\
+\end{step}
+
+\begin{step}
+    A matrix, $P$ is said to be Positive Semidefinite (PSD) if:
+    \begin{equation*} 
+        z^T P z \geq 0
+    \end{equation*}
+    With the Hessian matrix, $H$, this can be verified:
+    \begin{align*}
+        & z^T H z \\
+        \Rightarrow & z^T a a^T z \\
+        \Rightarrow & (a^T z)^T a^T z \\
+        \Rightarrow & (a^T z)^2
+    \end{align*}
+    The final result $(a^T z)^2 \geq 0$, as the square of a scalar will be non-negative. This implies that the hessian matrix is PSD, so $H \succcurlyeq 0$
+\end{step}
+
+\begin{step}
+    With $H$ as a PSD matrix, using Equation \ref{eqn:revised-hessian}, it can be found that:
+    \begin{equation*}
+        \nabla^2 f(x, y) = \frac{2}{y^3} H
+    \end{equation*}
+    And, $\frac{2}{y^3} \geq 0$ for $y > 0$, so:
+    \begin{equation}
+        \nabla^2 f(x, y) \succcurlyeq 0 \hspace{0.5in} \textnormal{for } y > 0 \label{eqn:final}
+    \end{equation}
+\end{step}
+
+\newpage
+
+\begin{step}
+    Satisfying the condition stated in Equation \ref{eqn:final} implies that the function, $f$ satisfies the condition for being a convex function (refer to the \textit{Definition}).
+\end{step}
+
+
+\end{document}

@@ -4,6 +4,14 @@
 #   Compile all the TeX files for proofs into PDF files
 
 mapfile -t chapters < <(find . -mindepth 1 -maxdepth 1 -type d)
+clean=true
+for arg in "$@"; do
+    case $arg in
+        --no_clean)
+            show=false
+            ;;
+    esac
+done
 
 for ch in "${chapters[@]}"; do
     echo "Processing directory: $ch"
@@ -34,12 +42,14 @@ for ch in "${chapters[@]}"; do
 
     echo "Cleaning up auxiliary files..."
 
-    find "$ch" -type f \( \
-        -name "*.aux" -o \
-        -name "*.log" -o \
-        -name "*.out" -o \
-        -name "*.toc" \
-    \) -delete
+    if $show; then
+        find "$ch" -type f \( \
+            -name "*.aux" -o \
+            -name "*.log" -o \
+            -name "*.out" -o \
+            -name "*.toc" \
+        \) -delete
+    fi
 
     echo "Done with $ch"
 done
